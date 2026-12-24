@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srijan Shrestha</title>
+
+<script>
+/* =====================================================================
+   EDIT THIS PART. Everything on the page comes from here.
+   - Keep the quote marks and commas.
+   - Leave something as "" and it disappears from the page.
+   - To add a project, copy one { ... }, block. To remove one, delete it.
+   ===================================================================== */
+const SITE = {
+  name: "Srijan Shrestha",
+  role: "Student building Arduino projects",
+  intro: "I'm working on an Arduino car. More details are on the way.",
+  about: "I'm a student who builds projects with Arduino. I'll add more about me here soon.",
+  skills: ["Arduino"],
+
+  email: "",      // "you@example.com" (this will be public)
+  github: "https://github.com/srijans2066",     // "https://github.com/yourusername"
+  linkedin: "",   // "https://www.linkedin.com/in/yourname"
+  resume: "",     // "resume.pdf" (upload the file next to this one)
+
+  projects: [
+    {
+      title: "Arduino car",
+      year: "",
+      description: "A car project built with Arduino. Photos and details coming soon.",
+      tags: ["Arduino"],
+      link: "",   // "https://..."
+      image: ""   // "car.jpg" (optional; a pattern is drawn if empty)
+    }
+  ]
+};
+/* ===================== END OF THE PART TO EDIT ====================== */
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#e8eef2; --ink:#10233a; --soft:#46586c; --line:#b9c6d1; --accent:#c93a1e; --a:#10233a; --b:#e4583b; --c:#8fb4cc; --d:#f7f9fa;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1b2b; --ink:#eaf0f4; --soft:#a5b5c4; --line:#2e4258; --accent:#ff8166; --a:#1d3550; --b:#e4583b; --c:#6f9ab6; --d:#dbe6ed}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Bricolage Grotesque",system-ui,sans-serif;overflow-wrap:break-word}
+.wrap{max-width:1120px;margin:auto;padding:0 clamp(20px,5vw,56px)}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+nav{display:flex;justify-content:flex-end;gap:28px;padding:24px 0}
+nav a{text-decoration:none;padding:6px 0}
+header{padding:clamp(48px,10vw,120px) 0 clamp(56px,9vw,104px)}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(3.2rem,11.5vw,8.5rem);letter-spacing:-.045em;line-height:.92}
+.role{font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.3;color:var(--accent);margin:28px 0 8px}
+.intro{max-width:46ch;margin:0;font-size:1.2rem;color:var(--soft)}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.025em}
+section{padding:clamp(48px,7vw,80px) 0;border-top:1px solid var(--line)}
+.project{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,5vw,64px);align-items:center;margin-top:clamp(36px,6vw,64px)}
+.cover{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--a)}
+h3{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em}
+.project p{margin:12px 0;max-width:52ch}
+.meta{color:var(--soft)}
+.about{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(24px,5vw,64px)}
+.about p{margin:0;max-width:58ch}
+ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 24px}
+li{padding:10px 0;border-top:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:24px;font-size:1.3rem}
+.links a{padding:6px 0}
+footer{padding:0 0 40px;color:var(--soft)}
+[hidden]{display:none!important}
+@media (max-width:720px){.project,.about{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a href="#work">Work</a><a href="#about">About</a><a href="#contact" id="navContact">Contact</a>
+  </nav>
+  <main>
+    <header>
+      <h1 id="name"></h1>
+      <p class="role" id="role"></p>
+      <p class="intro" id="intro"></p>
+    </header>
+    <section id="work"><h2>Work</h2><div id="projects"></div></section>
+    <section id="about" class="about">
+      <h2>About</h2>
+      <div><p id="aboutText"></p><ul id="skills" aria-label="Skills"></ul></div>
+    </section>
+    <section id="contact"><h2>Get in touch</h2><div class="links" id="links"></div></section>
+  </main>
+  <footer id="foot"></footer>
+</div>
+<noscript>This page needs JavaScript to show its content.</noscript>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => {
+  const n = document.createElement(tag);
+  if (text) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+};
+const fill = (id, text) => { $(id).textContent = text || ""; $(id).hidden = !text; };
+
+document.title = SITE.name + (SITE.role ? " | " + SITE.role : "");
+const desc = document.createElement("meta");
+desc.name = "description"; desc.content = SITE.intro || ""; document.head.append(desc);
+fill("name", SITE.name); fill("role", SITE.role); fill("intro", SITE.intro); fill("aboutText", SITE.about);
+
+// Draws a tile pattern from the project title, so each title gets its own cover.
+function pattern(title) {
+  let seed = 2166136261;
+  for (const ch of title) seed = Math.imul(seed ^ ch.codePointAt(0), 16777619) >>> 0;
+  const rand = n => {
+    seed = (seed + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t ^= t + Math.imul(t ^ t >>> 7, 61 | t);
+    return ((t ^ t >>> 14) >>> 0) % n;
+  };
+  const colors = ["--a", "--b", "--c", "--d"];
+  const shapes = ["M0 0H100A100 100 0 0 1 0 100Z", "M0 0H100V100Z", "M0 50A50 50 0 0 1 100 50Z", "M50 10A40 40 0 1 1 49.9 10Z"];
+  let out = "";
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 6; x++) {
+    const bg = rand(4), fg = (bg + 1 + rand(3)) % 4;
+    out += `<g transform="translate(${x * 100} ${y * 100})"><path d="M0 0H101V101H0Z" style="fill:var(${colors[bg]})"/><path transform="rotate(${rand(4) * 90} 50 50)" d="${shapes[rand(4)]}" style="fill:var(${colors[fg]})"/></g>`;
+  }
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 600 400");
+  svg.setAttribute("class", "cover");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = out;
+  return svg;
+}
+
+for (const p of SITE.projects) {
+  const row = el("article", "", "project");
+  let cover;
+  if (p.image) { cover = el("img", "", "cover"); cover.src = p.image; cover.alt = p.title; }
+  else cover = pattern(p.title);
+  const body = el("div");
+  const h = el("h3");
+  if (p.link) { const a = el("a", p.title); a.href = p.link; h.append(a); } else h.textContent = p.title;
+  body.append(h, el("p", p.description));
+  const meta = [p.year, ...(p.tags || [])].filter(Boolean).join(", ");
+  if (meta) body.append(el("p", meta, "meta"));
+  row.append(cover, body);
+  $("projects").append(row);
+}
+$("work").hidden = !SITE.projects.length;
+
+for (const s of SITE.skills) $("skills").append(el("li", s));
+$("skills").hidden = !SITE.skills.length;
+
+const links = [
+  [SITE.email, SITE.email && "mailto:" + SITE.email],
+  ["GitHub", SITE.github], ["LinkedIn", SITE.linkedin], ["Resume", SITE.resume]
+].filter(l => l[1]);
+for (const [text, href] of links) { const a = el("a", text); a.href = href; $("links").append(a); }
+$("contact").hidden = $("navContact").hidden = !links.length;
+$("foot").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
+</script>
+</body>
+</html>
