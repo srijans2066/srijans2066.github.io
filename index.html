@@ -3,46 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Srijan Shrestha, a student who built a car that steers itself around obstacles.">
 <title>Srijan Shrestha</title>
 
 <script>
 /* =====================================================================
-   EDIT THIS PART. Everything on the page comes from here.
+   EDIT THIS PART. All the words on the page come from here.
    - Keep the quote marks and commas.
    - Leave something as "" and it disappears from the page.
-   - To add a project, copy one { ... }, block. To remove one, delete it.
+   - To add a project or a resume stop, copy one whole { ... }, block.
    ===================================================================== */
 const SITE = {
   name: "Srijan Shrestha",
-  role: "Student building Arduino projects",
-  intro: "I built a car that drives itself and steers around obstacles.",
-  about: "I'm a student who builds projects with Arduino and C++. I'm interested in how sensors work in real products like cars and robot vacuums.",
-  skills: ["Arduino", "C++", "Ultrasonic sensors", "Motor control"],
+  role: "Student building Arduino projects in C++, headed for mechanical engineering",
+  about: "I'm a high school senior who builds projects with Arduino and C++, and I plan to study mechanical engineering. I'm interested in how sensors work in real products like cars and robot vacuums. Outside of building, I lead my senior class and coach DECA members, and I've tutored math and taught Tae Kwon Do.",
 
   email: "",      // "you@example.com" (this will be public)
-  github: "https://github.com/srijans2066",     // "https://github.com/yourusername"
+  github: "https://github.com/srijans2066",
   linkedin: "",   // "https://www.linkedin.com/in/yourname"
-  resume: "",     // "resume.pdf" (upload the file next to this one)
+  youtube: "",    // "https://www.youtube.com/@yourname"
+
+  skills: [
+    { heading: "Code", list: ["C/C++ on Arduino", "Algorithm development", "Debugging", "Sensor timing"] },
+    { heading: "Hardware", list: ["Arduino Uno", "Ultrasonic sensors", "L298N motor driver and DC motors", "Breadboarding and wiring"] }
+  ],
+
+  // Newest first. The car drives past each one as you scroll.
+  resume: [
+    { title: "High school senior", when: "Graduating May 2027", list: [
+      "Intended major: Mechanical Engineering",
+      "GPA: 4.002 weighted",
+      "AP Scholar with Honor"
+    ] },
+    { title: "Senior Class President", when: "2026 to 2027, after serving as Junior Class VP in 2025 to 2026", list: [
+      "Led a team of 25 in promoting prom fundraising events, including an annual Thanksgiving drive.",
+      "Grew membership from 109 to 176 students through social media and booths.",
+      "Raised $6,300 and collected 30,000 cans of food for canned food drives."
+    ] },
+    { title: "DECA VP, Career Development", when: "2026", list: [
+      "Lead a career readiness program for a 48-member chapter.",
+      "Created workshops coaching 15 members in role-plays and presentations. One advanced to state level."
+    ] },
+    { title: "Autonomous Obstacle-Avoiding Vehicle", when: "Independent project, April to September 2026", link: ["See the full project", "#projects"], list: [
+      "Developed a vehicle that detects and steers around obstacles without human command.",
+      "Wrote the C++ control algorithm that turns live sensor data into stopping and steering.",
+      "Demonstrated it to my class and presented how its sensors, code, and motors work together."
+    ] },
+    { title: "Peer Math Tutor", when: "September 2023 to April 2026", list: [
+      "Tutored 5 students in grades 9 to 11 in Geometry, Algebra II, and AP Precalculus, 5 hours per week.",
+      "Broke difficult concepts into clear steps and adapted explanations to how each student learns.",
+      "Helped all 5 raise their grades, including one who went from an 83 to a 95."
+    ] },
+    { title: "Tae Kwon Do Instructor", when: "May to December 2024", list: [
+      "Taught kicks, blocks, forms, and sparring to classes of 20 students aged 5 to 14.",
+      "Adapted lessons to different ages and belt levels, with one-on-one practice for students who needed it.",
+      "Helped students prepare for belt tests. Earned my own black belt in September 2024."
+    ] },
+    { title: "Also along the way", when: "", list: [
+      "Rotary Secretary",
+      "Camp RYLA cabin speaker",
+      "70+ service hours"
+    ] }
+  ],
 
   projects: [
     {
       title: "Autonomous Obstacle-Avoiding Vehicle",
-      year: "April to September 2026",
-      description: "A car that drives itself and steers around obstacles. I bought the parts, assembled it, and wrote all the code myself.",
-      tags: ["Independent project", "Arduino Uno", "C++"],
-      link: "",   // "https://..."
-      image: "",  // "car.jpg" (optional; a pattern is drawn if empty)
+      when: "Independent project, April to September 2026",
+      image: "",       // "car.jpg" (upload the photo next to this file)
+      diagram: true,   // shows the steering drawing when there is no photo
+      text: "A car that drives itself and steers around obstacles. I bought the parts, assembled it, and wrote all the code myself.",
+      links: [],       // [["Video", "https://..."], ["Code", "https://..."]]
       // Each section has a heading and then text, a list, or numbered steps.
       sections: [
-        { heading: "Why I built it", text: "I wanted to get better at C/C++ and understand how ultrasonic sensors work in real products like cars and robot vacuums." },
         { heading: "Results", text: "The car finished 16 of 20 test runs (80%) without hitting anything. The failures had two causes: it missed diagonal walls, or it got stuck moving back and forth." },
+        { heading: "Why I built it", text: "I wanted to get better at C/C++ and understand how ultrasonic sensors work in real products like cars and robot vacuums." },
         { heading: "How it works", steps: [
           "The front sensor keeps measuring the distance ahead.",
           "At about 30 cm from an obstacle, the car checks left, right, and rear.",
           "It compares the distances and turns toward the most open side."
         ] },
-        { heading: "Parts", list: ["Arduino Uno", "Four ultrasonic sensors", "L298N motor driver", "DC motors", "Chassis", "Two batteries", "Breadboard"] },
         { heading: "What I changed over 4 builds", text: "I kept revising how the car calculated distances and how it turned. I also adjusted the sensor timing, simplified my nested if-statements using lists, and worked out how to fit and balance two batteries." },
+        { heading: "Parts", list: ["Arduino Uno", "Four ultrasonic sensors", "L298N motor driver", "DC motors", "Chassis", "Two batteries", "Breadboard"] },
         { heading: "What's next", text: "Improve diagonal wall detection, then add Bluetooth and a handheld controller." }
       ]
     }
@@ -53,155 +95,309 @@ const SITE = {
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:light dark;
-  --bg:#e8eef2; --ink:#10233a; --soft:#46586c; --line:#b9c6d1; --accent:#c93a1e; --a:#10233a; --b:#e4583b; --c:#8fb4cc; --d:#f7f9fa;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0e1b2b; --ink:#eaf0f4; --soft:#a5b5c4; --line:#2e4258; --accent:#ff8166; --a:#1d3550; --b:#e4583b; --c:#6f9ab6; --d:#dbe6ed}
-}
+:root{color-scheme:dark;--floor:#07282c;--ink:#f1f6f3;--soft:#a9c3c2;--line:#5f8a8b;--amber:#ffb84d;--panel:#0b1f23}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Bricolage Grotesque",system-ui,sans-serif;overflow-wrap:break-word}
-.wrap{max-width:1120px;margin:auto;padding:0 clamp(20px,5vw,56px)}
+body{margin:0;background:var(--floor);color:var(--ink);font:400 1.125rem/1.6 "Source Sans 3",system-ui,sans-serif;overflow-wrap:break-word}
+#floor{position:fixed;inset:0;width:100%;height:100%;transition:opacity .3s}
+.open #floor{opacity:.3}
+h1,h2,h3,h4,.btn{font-family:"Chakra Petch",system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
 a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
-a:hover{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-nav{display:flex;justify-content:flex-end;gap:28px;padding:24px 0}
-nav a{text-decoration:none;padding:6px 0}
-header{padding:clamp(48px,10vw,120px) 0 clamp(56px,9vw,104px)}
-h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(3.2rem,11.5vw,8.5rem);letter-spacing:-.045em;line-height:.92}
-.role{font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.3;color:var(--accent);margin:28px 0 8px}
-.intro{max-width:46ch;margin:0;font-size:1.2rem;color:var(--soft)}
-h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.025em}
-section{padding:clamp(48px,7vw,80px) 0;border-top:1px solid var(--line)}
-.project{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,5vw,64px);align-items:center;margin-top:clamp(36px,6vw,64px)}
-.cover{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--a)}
-h3{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em}
-.project p{margin:12px 0;max-width:52ch}
-.meta{color:var(--soft)}
-.details{display:grid;grid-template-columns:5fr 6fr;gap:36px clamp(24px,5vw,64px);margin-top:44px}
-h4{font-size:1.2rem;line-height:1.3;margin:0 0 6px}
-.details p{margin:0;max-width:56ch}
-.details ol,.details ul{display:block;margin:0;padding-left:1.3em;max-width:56ch}
-.details ol{list-style:decimal}
-.details ul{list-style:disc;columns:2}
-.details li{padding:2px 0;border:0}
-.about{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(24px,5vw,64px)}
-.about p{margin:0;max-width:58ch}
-ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 24px}
-li{padding:10px 0;border-top:1px solid var(--line)}
-.links{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:24px;font-size:1.3rem}
-.links a{padding:6px 0}
-footer{padding:0 0 40px;color:var(--soft)}
+a:hover{color:var(--amber)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 [hidden]{display:none!important}
-@media (max-width:720px){.project,.about,.details{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#home{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;padding:0 20px;text-align:center}
+.open #home{display:none}
+#card{grid-row:2;width:min(660px,100%);margin:150px 0 40px}
+.plate{border:solid var(--line);border-width:1px 0;padding:0 8px 32px}
+.sensor{display:block;width:124px;margin:-29px auto 26px}
+h1{font-size:clamp(2.5rem,8vw,4.25rem);letter-spacing:-.02em}
+.role{margin:14px auto 0;max-width:36ch;font-size:1.25rem;line-height:1.4;color:var(--soft);text-wrap:balance}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:18px}
+.links a{padding:6px 0}
+nav{display:flex;justify-content:center;margin-top:28px}
+.btn{color:var(--ink);background:var(--panel);border:1px solid var(--line);font-size:1.0625rem;font-weight:500;padding:14px clamp(10px,3.2vw,28px);text-decoration:none;cursor:pointer}
+nav .btn+.btn{margin-left:-1px}
+.btn:hover{background:var(--amber);border-color:var(--amber);color:#1c1200}
+footer{grid-row:3;align-self:end;padding:0 0 20px;font-size:1rem;color:var(--soft)}
+footer button{font:inherit;color:var(--ink);background:none;border:0;padding:6px;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.panel{position:relative;width:min(760px,calc(100% - 24px));margin:clamp(12px,5vh,56px) auto;padding:clamp(24px,6vw,56px);background:var(--panel);border:1px solid #21484c}
+.panel:focus{outline:0}
+.close{position:absolute;top:16px;right:16px;padding:10px 16px}
+h2{font-size:2.25rem;padding-right:90px}
+h3{font-size:1.6rem;margin-top:40px}
+h4{font-size:1.15rem;margin:30px 0 6px;color:var(--amber)}
+p{margin:0;max-width:62ch}
+.when{color:var(--soft);margin-top:6px}
+figure{margin:24px 0}
+figure img,figure svg{display:block;width:100%;height:auto}
+figcaption{margin-top:8px;font-size:1rem;color:var(--soft)}
+ul,ol{margin:0;padding-left:1.3em}
+li{padding:2px 0}
+.two{columns:2;column-gap:32px}
+#aboutText{margin-top:24px;font-size:1.25rem}
+#route{position:relative;margin-top:28px;padding:30px 0 44px}
+#route svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.stop{position:relative;width:calc(100% - 60px);margin-bottom:64px;padding:clamp(18px,4vw,28px);background:#143a3f}
+.stop:nth-of-type(even){margin-left:60px}
+.stop:last-of-type{margin-bottom:0}
+.stop h3{margin:0;font-size:1.4rem}
+.stop ul{margin-top:12px}
+.stop>a{display:inline-block;margin-top:10px;padding:4px 0;color:var(--amber)}
+@media (max-width:520px){.two{columns:1}.panel{padding:24px 14px}.stop{width:calc(100% - 42px)}.stop:nth-of-type(even){margin-left:42px}}
+@media (prefers-reduced-motion:reduce){#floor{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav aria-label="Main">
-    <a href="#work">Work</a><a href="#about">About</a><a href="#contact" id="navContact">Contact</a>
-  </nav>
-  <main>
-    <header>
+<canvas id="floor" aria-hidden="true"></canvas>
+
+<main id="home">
+  <div id="card">
+    <div class="plate">
+      <svg class="sensor" viewBox="0 0 124 58" aria-hidden="true"><rect x="1" y="5" width="122" height="48" rx="4" fill="#00757c" stroke="#5f8a8b"/><g fill="#0b1f23" stroke="#dfe9e6" stroke-width="4"><circle cx="31" cy="29" r="19"/><circle cx="93" cy="29" r="19"/></g><g fill="none" stroke="#5f8a8b" stroke-width="2"><circle cx="31" cy="29" r="10"/><circle cx="93" cy="29" r="10"/><path d="M56 46v7M60 46v7M64 46v7M68 46v7"/></g></svg>
       <h1 id="name"></h1>
       <p class="role" id="role"></p>
-      <p class="intro" id="intro"></p>
-    </header>
-    <section id="work"><h2>Work</h2><div id="projects"></div></section>
-    <section id="about" class="about">
-      <h2>About</h2>
-      <div><p id="aboutText"></p><ul id="skills" aria-label="Skills"></ul></div>
-    </section>
-    <section id="contact"><h2>Get in touch</h2><div class="links" id="links"></div></section>
-  </main>
-  <footer id="foot"></footer>
-</div>
+      <div class="links" id="links"></div>
+    </div>
+    <nav aria-label="Main"><a class="btn" href="#projects">Projects</a><a class="btn" href="#resume">Resume</a><a class="btn" href="#skills">Skills</a><a class="btn" href="#about">About</a></nav>
+  </div>
+  <footer>The car on this page steers with a simplified version of my real car's rule. <button id="pause" type="button">Pause it</button></footer>
+</main>
+
+<article class="panel" id="projects" tabindex="-1" aria-labelledby="hp" hidden><a class="btn close" href="#">Close</a><h2 id="hp">Projects</h2></article>
+<article class="panel" id="resume" tabindex="-1" aria-labelledby="hr" hidden><a class="btn close" href="#">Close</a><h2 id="hr">Resume</h2><p class="when">Scroll to drive the route, newest first.</p>
+  <div id="route"><svg aria-hidden="true"><path id="road" fill="none" stroke="#5f8a8b" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/><path id="track" fill="none" stroke="#ffb84d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g id="driver"><path d="M-12 -14h9v4h-9zM4 -14h9v4h-9zM-12 10h9v4h-9zM4 10h9v4h-9z" fill="#a9c3c2"/><path d="M-16 -10h32v20h-32z" fill="#00a0a9"/><path d="M-11 -6h14v12h-14z" fill="#0b1f23"/><circle cx="12" cy="-5" r="3.5" fill="#f1f6f3"/><circle cx="12" cy="5" r="3.5" fill="#f1f6f3"/></g></svg></div>
+</article>
+<article class="panel" id="skills" tabindex="-1" aria-labelledby="hs" hidden><a class="btn close" href="#">Close</a><h2 id="hs">Skills</h2></article>
+<article class="panel" id="about" tabindex="-1" aria-labelledby="ha" hidden><a class="btn close" href="#">Close</a><h2 id="ha">About</h2><p id="aboutText"></p></article>
 <noscript>This page needs JavaScript to show its content.</noscript>
+
+<template id="diagram">
+<svg viewBox="0 0 640 330" role="img" aria-label="Seen from above, the car stops about 30 cm from an obstacle, finds the left side blocked and the right side open, and turns right." font-family="Source Sans 3,sans-serif" font-size="19" fill="#f1f6f3">
+<rect width="640" height="330" fill="#07282c"/>
+<g fill="#2b5b5f"><rect x="215" y="22" width="190" height="38"/><rect x="120" y="110" width="38" height="150"/><rect x="250" y="292" width="120" height="38"/></g>
+<g stroke="#a9c3c2" stroke-width="2" stroke-dasharray="5 6"><path d="M310 64V142M276 185H162M310 232V288"/></g>
+<path d="M346 185H560" stroke="#ffb84d" stroke-width="5"/><path d="M556 171l26 14-26 14z" fill="#ffb84d"/>
+<rect x="272" y="150" width="10" height="24" fill="#a9c3c2"/><rect x="338" y="150" width="10" height="24" fill="#a9c3c2"/><rect x="272" y="200" width="10" height="24" fill="#a9c3c2"/><rect x="338" y="200" width="10" height="24" fill="#a9c3c2"/>
+<rect x="282" y="144" width="56" height="86" rx="6" fill="#00858d"/><circle cx="299" cy="154" r="7" fill="#f1f6f3"/><circle cx="321" cy="154" r="7" fill="#f1f6f3"/>
+<text x="324" y="108">about 30 cm</text><text x="182" y="172">left</text><text x="324" y="268">rear</text><text x="400" y="168" fill="#ffb84d">right: most open</text>
+</svg>
+</template>
 
 <script>
 const $ = id => document.getElementById(id);
-const el = (tag, text, cls) => {
-  const n = document.createElement(tag);
-  if (text) n.textContent = text;
-  if (cls) n.className = cls;
-  return n;
-};
-const fill = (id, text) => { $(id).textContent = text || ""; $(id).hidden = !text; };
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+const link = ([text, href]) => { const a = el("a", text); a.href = href; return a; };
 
-document.title = SITE.name + (SITE.role ? " | " + SITE.role : "");
-const desc = document.createElement("meta");
-desc.name = "description"; desc.content = SITE.intro || ""; document.head.append(desc);
-fill("name", SITE.name); fill("role", SITE.role); fill("intro", SITE.intro); fill("aboutText", SITE.about);
+// ---- Words ----
+document.title = SITE.name;
+$("name").textContent = SITE.name;
+$("role").textContent = SITE.role;
+$("aboutText").textContent = SITE.about;
+[["GitHub", SITE.github], ["LinkedIn", SITE.linkedin], ["YouTube", SITE.youtube], [SITE.email, SITE.email && "mailto:" + SITE.email]]
+  .filter(l => l[1]).forEach(l => $("links").append(link(l)));
 
-// Draws a tile pattern from the project title, so each title gets its own cover.
-function pattern(title) {
-  let seed = 2166136261;
-  for (const ch of title) seed = Math.imul(seed ^ ch.codePointAt(0), 16777619) >>> 0;
-  const rand = n => {
-    seed = (seed + 0x6D2B79F5) >>> 0;
-    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-    t ^= t + Math.imul(t ^ t >>> 7, 61 | t);
-    return ((t ^ t >>> 14) >>> 0) % n;
-  };
-  const colors = ["--a", "--b", "--c", "--d"];
-  const shapes = ["M0 0H100A100 100 0 0 1 0 100Z", "M0 0H100V100Z", "M0 50A50 50 0 0 1 100 50Z", "M50 10A40 40 0 1 1 49.9 10Z"];
-  let out = "";
-  for (let y = 0; y < 4; y++) for (let x = 0; x < 6; x++) {
-    const bg = rand(4), fg = (bg + 1 + rand(3)) % 4;
-    out += `<g transform="translate(${x * 100} ${y * 100})"><path d="M0 0H101V101H0Z" style="fill:var(${colors[bg]})"/><path transform="rotate(${rand(4) * 90} 50 50)" d="${shapes[rand(4)]}" style="fill:var(${colors[fg]})"/></g>`;
+function addSection(box, s, level) {
+  box.append(el(level, s.heading));
+  if (s.text) box.append(el("p", s.text));
+  const items = s.steps || s.list;
+  if (items) {
+    const l = el(s.steps ? "ol" : "ul", "", !s.steps && items.length > 5 ? "two" : "");
+    items.forEach(i => l.append(el("li", i)));
+    box.append(l);
   }
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 600 400");
-  svg.setAttribute("class", "cover");
-  svg.setAttribute("aria-hidden", "true");
-  svg.innerHTML = out;
-  return svg;
 }
-
+SITE.skills.forEach(s => addSection($("skills"), s, "h3"));
+for (const r of SITE.resume) {
+  const s = el("section", "", "stop"), l = el("ul");
+  s.append(el("h3", r.title));
+  if (r.when) s.append(el("p", r.when, "when"));
+  r.list.forEach(i => l.append(el("li", i)));
+  s.append(l);
+  if (r.link) s.append(link(r.link));
+  $("route").append(s);
+}
 for (const p of SITE.projects) {
-  const row = el("article", "", "project");
-  let cover;
-  if (p.image) { cover = el("img", "", "cover"); cover.src = p.image; cover.alt = p.title; }
-  else cover = pattern(p.title);
-  const body = el("div");
-  const h = el("h3");
-  if (p.link) { const a = el("a", p.title); a.href = p.link; h.append(a); } else h.textContent = p.title;
-  body.append(h, el("p", p.description));
-  const meta = [p.year, ...(p.tags || [])].filter(Boolean).join(", ");
-  if (meta) body.append(el("p", meta, "meta"));
-  row.append(cover, body);
-  $("projects").append(row);
-  if (p.sections && p.sections.length) {
-    const box = el("div", "", "details");
-    for (const s of p.sections) {
-      const part = el("div");
-      part.append(el("h4", s.heading));
-      if (s.text) part.append(el("p", s.text));
-      const items = s.steps || s.list;
-      if (items) { const l = el(s.steps ? "ol" : "ul"); for (const i of items) l.append(el("li", i)); part.append(l); }
-      box.append(part);
+  const box = $("projects");
+  box.append(el("h3", p.title));
+  if (p.when) box.append(el("p", p.when, "when"));
+  if (p.image || p.diagram) {
+    const f = el("figure");
+    if (p.image) { const i = el("img"); i.src = p.image; i.alt = p.title; f.append(i); }
+    else f.append($("diagram").content.cloneNode(true), el("figcaption", "How the car picks a direction, seen from above."));
+    box.append(f);
+  }
+  box.append(el("p", p.text));
+  if (p.links && p.links.length) { const d = el("div", "", "links"); d.style.justifyContent = "start"; p.links.forEach(l => d.append(link(l))); box.append(d); }
+  (p.sections || []).forEach(s => addSection(box, s, "h4"));
+}
+
+// ---- Panels ----
+const panels = ["projects", "resume", "skills", "about"];
+let last = "";
+function route() {
+  const id = location.hash.slice(1), open = panels.includes(id);
+  panels.forEach(p => $(p).hidden = p !== id);
+  document.body.classList.toggle("open", open);
+  scrollTo(0, 0);
+  if (open) $(id).focus({ preventScroll: true });
+  else if (last) document.querySelector(`nav a[href="#${last}"]`).focus({ preventScroll: true });
+  last = open ? id : "";
+  if (!open) setup();
+  if (id === "resume") { at = 0; angle = 90; pave(); }
+}
+const shut = () => { if (last) location.hash = ""; };
+addEventListener("hashchange", route);
+addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
+document.addEventListener("click", e => { if (e.target === document.body || e.target === document.documentElement) shut(); });
+
+// ---- The resume route: the car weaves between the stops as you scroll ----
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let road = [], at = 0, angle = 90;
+function pave() {
+  const box = $("route"), w = box.clientWidth, h = box.clientHeight, stops = [...box.querySelectorAll(".stop")];
+  const lane = i => i % 2 ? 18 : w - 18;
+  road = [[lane(0), 0]];
+  stops.forEach((s, i) => {
+    const n = stops[i + 1];
+    if (!n) return road.push([lane(i), h]);
+    const y = (s.offsetTop + s.offsetHeight + n.offsetTop) / 2;
+    road.push([lane(i), y], [lane(i + 1), y]);
+  });
+  const svg = box.querySelector("svg");
+  svg.setAttribute("width", w); svg.setAttribute("height", h);
+  $("road").setAttribute("d", "M" + road.join("L"));
+  drive();
+}
+// Crossings count for less than straights, so the car stays near the part being read.
+const cost = (a, b) => Math.abs(b[1] - a[1]) + Math.abs(b[0] - a[0]) * .15;
+function drive() {
+  let total = 0;
+  for (let i = 1; i < road.length; i++) total += cost(road[i - 1], road[i]);
+  const box = $("route").getBoundingClientRect(), room = document.documentElement.scrollHeight - innerHeight;
+  const eye = innerHeight * (.3 + .6 * (room > 0 ? scrollY / room : 1));
+  const goal = total * Math.max(0, Math.min(1, (eye - box.top) / box.height));
+  at += (goal - at) * (still ? 1 : .12);
+  let left = at, i = 1;
+  while (i < road.length - 1 && left > cost(road[i - 1], road[i])) left -= cost(road[i - 1], road[i++]);
+  const a = road[i - 1], b = road[i], f = Math.min(1, left / cost(a, b));
+  const p = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  const want = b[1] > a[1] ? 90 : b[0] > a[0] ? 0 : 180;
+  angle += (want - angle) * (still ? 1 : .2);
+  $("track").setAttribute("d", "M" + [...road.slice(0, i), p].join("L"));
+  $("driver").setAttribute("transform", `translate(${p}) rotate(${angle})`);
+}
+
+// ---- The car on the front page ----
+const cv = $("floor"), c = cv.getContext("2d"), DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+let W = 0, H = 0, boxes = [], car = null, trail = [], paused = still;
+
+function setup() {
+  const w = innerWidth, h = innerHeight, r = $("card").getBoundingClientRect();
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = w; H = h; cv.width = w * dpr; cv.height = h * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  boxes = [{ x: r.left, y: r.top - 34, X: r.right, Y: r.bottom, card: true }, { x: 0, y: h - 64, X: w, Y: h, card: true }];
+  const n = Math.min(14, Math.round(w * h / 70000));
+  for (let t = 0; t < 500 && boxes.length < n + 2; t++) {
+    const bw = 34 + Math.random() * 70, bh = 34 + Math.random() * 70, x = Math.random() * (w - bw), y = Math.random() * (h - bh);
+    if (boxes.every(b => x > b.X + 52 || x + bw < b.x - 52 || y > b.Y + 52 || y + bh < b.y - 52)) boxes.push({ x, y, X: x + bw, Y: y + bh });
+  }
+  trail = []; car = null;
+  for (let t = 0; t < 800 && !car; t++) {
+    const x = 24 + Math.random() * (w - 48), y = 24 + Math.random() * (h - 48);
+    if (boxes.every(b => x > b.X + 24 || x < b.x - 24 || y > b.Y + 24 || y < b.y - 24)) {
+      car = { x, y, d: 0, a: 0, mode: "drive", t: 0, stop: 50, back: false, seen: [] };
+      car.d = [0, 1, 2, 3].sort((p, q) => ray(q) - ray(p))[0]; car.a = car.d * Math.PI / 2;
     }
-    $("projects").append(box);
+  }
+  if (still && car) for (let i = 0; i < 1500; i++) step(1 / 60);
+  draw();
+}
+
+// Distance from the car's edge to the nearest thing in direction k.
+function ray(k) {
+  const [dx, dy] = DIR[k], { x, y } = car, half = 15;
+  let d = dx > 0 ? W - x : dx < 0 ? x : dy > 0 ? H - y : y;
+  for (const b of boxes) {
+    if (dx && y > b.y - half && y < b.Y + half) { const g = dx > 0 ? b.x - x : x - b.X; if (g >= 0) d = Math.min(d, g); }
+    if (dy && x > b.x - half && x < b.X + half) { const g = dy > 0 ? b.y - y : y - b.Y; if (g >= 0) d = Math.min(d, g); }
+  }
+  return Math.max(0, d - 17);
+}
+
+function step(dt) {
+  car.t += dt;
+  if (car.mode === "drive") {
+    const v = Math.min(85 * dt, ray(car.d));
+    car.x += DIR[car.d][0] * v; car.y += DIR[car.d][1] * v;
+    trail.push([car.x, car.y]); if (trail.length > 1100) trail.shift();
+    if (ray(car.d) <= car.stop) { car.mode = "check"; car.t = 0; car.seen = [3, 1, 2].map(o => (car.d + o) % 4).map(k => [k, ray(k)]); }
+  } else if (car.mode === "check" && car.t > .7) {
+    const [L, R, B] = car.seen, side = L[1] > R[1] ? L : R;
+    // Turn toward the most open side, but don't reverse twice in a row.
+    const pick = B[1] > side[1] && !(car.back && side[1] > 25) ? B : side;
+    car.back = pick === B; car.from = car.a;
+    car.by = pick === B ? Math.PI : pick === L ? -Math.PI / 2 : Math.PI / 2;
+    car.d = pick[0]; car.mode = "turn"; car.t = 0;
+  } else if (car.mode === "turn") {
+    const p = Math.min(1, car.t / (Math.abs(car.by) > 2 ? .8 : .45));
+    car.a = car.from + car.by * p * p * (3 - 2 * p);
+    if (p === 1) { car.mode = "drive"; car.t = 0; car.stop = Math.min(22 + Math.random() * 45, Math.max(0, ray(car.d) - 8)); }
   }
 }
-$("work").hidden = !SITE.projects.length;
 
-for (const s of SITE.skills) $("skills").append(el("li", s));
-$("skills").hidden = !SITE.skills.length;
+function draw() {
+  c.fillStyle = "#07282c"; c.fillRect(0, 0, W, H);
+  c.fillStyle = "#154045";
+  for (let y = 12; y < H; y += 24) for (let x = 12; x < W; x += 24) c.fillRect(x - 1.5, y - 1.5, 3, 3);
+  for (const b of boxes) if (!b.card) {
+    c.fillStyle = "#04191c"; c.fillRect(b.x + 6, b.y + 6, b.X - b.x, b.Y - b.y);
+    c.fillStyle = "#2b5b5f"; c.fillRect(b.x, b.y, b.X - b.x, b.Y - b.y);
+  }
+  if (!car) return;
+  c.lineWidth = 3; c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#ffb84d";
+  for (let i = 0; i < trail.length - 1; i += 25) {
+    c.globalAlpha = .75 * (i + 25) / (trail.length + 25);
+    c.beginPath(); c.moveTo(...trail[i]);
+    for (let j = i + 1; j <= i + 25 && j < trail.length; j++) c.lineTo(...trail[j]);
+    c.stroke();
+  }
+  c.globalAlpha = 1;
+  c.save(); c.translate(car.x, car.y);
+  // Sensor pulses: ahead while driving, to the sides and rear while checking.
+  const beams = car.mode === "drive" ? [[car.d, ray(car.d)]] : car.mode === "check" ? car.seen : [];
+  c.lineWidth = 2; c.strokeStyle = "#dff3ee";
+  for (const [k, d] of beams) for (let i = 0; i < 3; i++) {
+    const p = (car.t * 1.4 + i / 3) % 1, r = 18 + p * Math.min(d, 110);
+    c.globalAlpha = (1 - p) * .6; c.beginPath(); c.arc(0, 0, r, k * Math.PI / 2 - .32, k * Math.PI / 2 + .32); c.stroke();
+  }
+  c.globalAlpha = 1; c.rotate(car.a);
+  c.fillStyle = "#a9c3c2"; for (const x of [-12, 4]) for (const y of [-14, 10]) c.fillRect(x, y, 9, 4);
+  c.fillStyle = "#00a0a9"; c.fillRect(-16, -10, 32, 20);
+  c.fillStyle = "#0b1f23"; c.fillRect(-11, -6, 14, 12);
+  c.fillStyle = "#f1f6f3"; c.beginPath(); c.arc(12, -5, 3.5, 0, 7); c.arc(12, 5, 3.5, 0, 7); c.fill();
+  c.restore();
+}
 
-const links = [
-  [SITE.email, SITE.email && "mailto:" + SITE.email],
-  ["GitHub", SITE.github], ["LinkedIn", SITE.linkedin], ["Resume", SITE.resume]
-].filter(l => l[1]);
-for (const [text, href] of links) { const a = el("a", text); a.href = href; $("links").append(a); }
-$("contact").hidden = $("navContact").hidden = !links.length;
-$("foot").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
+let prev = 0, timer;
+function loop(now) {
+  const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+  if (last === "resume") drive();
+  else if (!paused && !last && car) { step(dt); draw(); }
+  requestAnimationFrame(loop);
+}
+$("pause").onclick = e => { paused = !paused; e.target.textContent = paused ? "Start it" : "Pause it"; };
+if (still) $("pause").textContent = "Start it";
+function fit() { if (last === "resume") pave(); else if (!last) setup(); }
+addEventListener("resize", () => {
+  // Phones fire resize when the address bar hides, so small height changes don't count.
+  if (!last && innerWidth === W && Math.abs(innerHeight - H) < 120) return;
+  clearTimeout(timer); timer = setTimeout(fit, 150);
+});
+route();
+document.fonts.ready.then(fit);
+requestAnimationFrame(loop);
 </script>
 </body>
 </html>
