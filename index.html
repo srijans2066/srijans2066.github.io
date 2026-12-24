@@ -15,9 +15,9 @@
 const SITE = {
   name: "Srijan Shrestha",
   role: "Student building Arduino projects",
-  intro: "I'm working on an Arduino car. More details are on the way.",
-  about: "I'm a student who builds projects with Arduino. I'll add more about me here soon.",
-  skills: ["Arduino"],
+  intro: "I built a car that drives itself and steers around obstacles.",
+  about: "I'm a student who builds projects with Arduino and C++. I'm interested in how sensors work in real products like cars and robot vacuums.",
+  skills: ["Arduino", "C++", "Ultrasonic sensors", "Motor control"],
 
   email: "",      // "you@example.com" (this will be public)
   github: "https://github.com/srijans2066",     // "https://github.com/yourusername"
@@ -26,12 +26,25 @@ const SITE = {
 
   projects: [
     {
-      title: "Arduino car",
-      year: "",
-      description: "A car project built with Arduino. Photos and details coming soon.",
-      tags: ["Arduino"],
+      title: "Autonomous Obstacle-Avoiding Vehicle",
+      year: "April to September 2026",
+      description: "A car that drives itself and steers around obstacles. I bought the parts, assembled it, and wrote all the code myself.",
+      tags: ["Independent project", "Arduino Uno", "C++"],
       link: "",   // "https://..."
-      image: ""   // "car.jpg" (optional; a pattern is drawn if empty)
+      image: "",  // "car.jpg" (optional; a pattern is drawn if empty)
+      // Each section has a heading and then text, a list, or numbered steps.
+      sections: [
+        { heading: "Why I built it", text: "I wanted to get better at C/C++ and understand how ultrasonic sensors work in real products like cars and robot vacuums." },
+        { heading: "Results", text: "The car finished 16 of 20 test runs (80%) without hitting anything. The failures had two causes: it missed diagonal walls, or it got stuck moving back and forth." },
+        { heading: "How it works", steps: [
+          "The front sensor keeps measuring the distance ahead.",
+          "At about 30 cm from an obstacle, the car checks left, right, and rear.",
+          "It compares the distances and turns toward the most open side."
+        ] },
+        { heading: "Parts", list: ["Arduino Uno", "Four ultrasonic sensors", "L298N motor driver", "DC motors", "Chassis", "Two batteries", "Breadboard"] },
+        { heading: "What I changed over 4 builds", text: "I kept revising how the car calculated distances and how it turned. I also adjusted the sensor timing, simplified my nested if-statements using lists, and worked out how to fit and balance two batteries." },
+        { heading: "What's next", text: "Improve diagonal wall detection, then add Bluetooth and a handheld controller." }
+      ]
     }
   ]
 };
@@ -70,6 +83,13 @@ section{padding:clamp(48px,7vw,80px) 0;border-top:1px solid var(--line)}
 h3{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em}
 .project p{margin:12px 0;max-width:52ch}
 .meta{color:var(--soft)}
+.details{display:grid;grid-template-columns:5fr 6fr;gap:36px clamp(24px,5vw,64px);margin-top:44px}
+h4{font-size:1.2rem;line-height:1.3;margin:0 0 6px}
+.details p{margin:0;max-width:56ch}
+.details ol,.details ul{display:block;margin:0;padding-left:1.3em;max-width:56ch}
+.details ol{list-style:decimal}
+.details ul{list-style:disc;columns:2}
+.details li{padding:2px 0;border:0}
 .about{display:grid;grid-template-columns:5fr 6fr;gap:24px clamp(24px,5vw,64px)}
 .about p{margin:0;max-width:58ch}
 ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 24px}
@@ -78,7 +98,7 @@ li{padding:10px 0;border-top:1px solid var(--line)}
 .links a{padding:6px 0}
 footer{padding:0 0 40px;color:var(--soft)}
 [hidden]{display:none!important}
-@media (max-width:720px){.project,.about{grid-template-columns:1fr}}
+@media (max-width:720px){.project,.about,.details{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -157,6 +177,18 @@ for (const p of SITE.projects) {
   if (meta) body.append(el("p", meta, "meta"));
   row.append(cover, body);
   $("projects").append(row);
+  if (p.sections && p.sections.length) {
+    const box = el("div", "", "details");
+    for (const s of p.sections) {
+      const part = el("div");
+      part.append(el("h4", s.heading));
+      if (s.text) part.append(el("p", s.text));
+      const items = s.steps || s.list;
+      if (items) { const l = el(s.steps ? "ol" : "ul"); for (const i of items) l.append(el("li", i)); part.append(l); }
+      box.append(part);
+    }
+    $("projects").append(box);
+  }
 }
 $("work").hidden = !SITE.projects.length;
 
